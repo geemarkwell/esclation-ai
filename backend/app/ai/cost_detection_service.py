@@ -64,7 +64,7 @@ class CostDetectionService:
             int: 2 if cost detected (escalate), 1 if no cost detected (normal flow)
         """
         if not description or not description.strip():
-            return 1
+            raise ValueError("Ticket description is empty or missing - cannot perform cost detection")
 
         # Check if client is available
         if self.client is None:
