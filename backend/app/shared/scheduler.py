@@ -24,7 +24,7 @@ class UrgencyBoardScheduler:
             # Schedule bot assignment check every 5 seconds
             self.scheduler.add_job(
                 func=self._check_ticket_assignments,
-                trigger=IntervalTrigger(seconds=1),
+                trigger=IntervalTrigger(seconds=2),
                 id="ticket_assignment_check",
                 name="Assign Chelsea/Man City tickets and descale",
                 replace_existing=True

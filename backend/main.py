@@ -7,6 +7,7 @@ from app.shared.scheduler import urgency_scheduler
 from app.tickets.router import router as tickets_router
 from app.bot.router import router as bot_router
 from app.teams.router import router as teams_router
+from app.ai.ai_init import get_client
 
 
 @asynccontextmanager
@@ -18,6 +19,14 @@ async def lifespan(app: FastAPI):
     # Initialize database
     await init_database()
     print("📊 Database connection established")
+
+    # Initialize AI client early to catch errors
+    try:
+        get_client()
+        print("🤖 AI client initialized successfully")
+    except Exception as e:
+        print(f"❌ AI client initialization failed: {e}")
+        raise e
 
     # Initialize and start scheduler
     await urgency_scheduler.init_services()

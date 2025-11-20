@@ -1,5 +1,6 @@
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timedelta, timezone
+import logging
 from prisma import Prisma
 from prisma.models import Ticket
 
@@ -12,6 +13,7 @@ from app.bot.schemas import (
     StatusSummaryResponse,
     BotStatusRequest
 )
+from app.ai.cost_detection_service import CostDetectionService
 
 
 class BotService:
@@ -21,6 +23,14 @@ class BotService:
         self.db = db
         self.ticket_repo = TicketRepository(db)
         self.team_service = TeamService(db)
+        self._cost_detection_service = None
+
+    @property
+    def cost_detection_service(self):
+        """Lazy initialization of cost detection service to avoid startup errors."""
+        if self._cost_detection_service is None:
+            self._cost_detection_service = CostDetectionService()
+        return self._cost_detection_service
 
     def _to_ticket_status_response(self, ticket: Ticket) -> TicketStatusResponse:
         """Convert Prisma Ticket to TicketStatusResponse."""
@@ -351,8 +361,65 @@ class BotService:
                 # Special handling for Chelsea/Man City teams at HIGH priority
                 if (ticket.team in [Team.CHELSEA.value, Team.MANCHESTER_CITY.value] and
                     current_priority == Priority.HIGH.value):
-                    # Assign the ticket and descalate instead of escalating to URGENT
+
+                    # Use AI to check for cost-related content
                     try:
+                        ai_decision = await self.cost_detection_service.detect_cost_in_description(ticket.description)
+
+                        # Log AI decision for monitoring
+                        logging.info(f"AI Cost Decision - Ticket ID: {ticket.id}, Description: '{ticket.description[:100]}...', Decision: {ai_decision}")
+
+                        if ai_decision == 2:
+                            # AI detected cost - escalate to URGENT with assigned=False
+                            new_priority = Priority.URGENT
+
+                            ticket_update = TicketUpdate(
+                                assigned=False,
+                                priority=new_priority
+                            )
+                            updated_ticket = await self.ticket_repo.update_ticket(ticket.id, ticket_update)
+
+                            if updated_ticket:
+                                escalated_tickets.append({
+                                    "ticket_id": ticket.id,
+                                    "title": ticket.title,
+                                    "team": ticket.team,
+                                    "previous_priority": current_priority,
+                                    "new_priority": new_priority.value,
+                                    "assigned": False,
+                                    "time_in_priority": time_since_update.total_seconds(),
+                                    "escalation_type": "ai_cost_escalation",
+                                    "escalated_at": datetime.now(timezone.utc).isoformat()
+                                })
+                        else:
+                            # AI returned 1 - proceed with normal assignment/descalation
+                            new_priority = self._get_descalated_priority(current_priority)
+                            new_status = self._get_descalated_status(ticket.status)
+
+                            ticket_update = TicketUpdate(
+                                assigned=True,
+                                priority=new_priority,
+                                status=new_status
+                            )
+                            updated_ticket = await self.ticket_repo.update_ticket(ticket.id, ticket_update)
+
+                            if updated_ticket:
+                                escalated_tickets.append({
+                                    "ticket_id": ticket.id,
+                                    "title": ticket.title,
+                                    "team": ticket.team,
+                                    "previous_priority": current_priority,
+                                    "new_priority": new_priority.value,
+                                    "previous_status": ticket.status,
+                                    "new_status": new_status.value,
+                                    "assigned": True,
+                                    "time_in_priority": time_since_update.total_seconds(),
+                                    "escalation_type": "assignment_descalation",
+                                    "escalated_at": datetime.now(timezone.utc).isoformat()
+                                })
+                    except Exception as e:
+                        logging.error(f"Error in AI cost detection for ticket {ticket.id}: {str(e)}")
+                        # Fall back to normal assignment/descalation if AI fails
                         new_priority = self._get_descalated_priority(current_priority)
                         new_status = self._get_descalated_status(ticket.status)
 
@@ -374,12 +441,9 @@ class BotService:
                                 "new_status": new_status.value,
                                 "assigned": True,
                                 "time_in_priority": time_since_update.total_seconds(),
-                                "escalation_type": "assignment_descalation",
+                                "escalation_type": "assignment_descalation_fallback",
                                 "escalated_at": datetime.now(timezone.utc).isoformat()
                             })
-                    except Exception:
-                        # Skip tickets that can't be updated
-                        continue
 
                 else:
                     # Normal escalation for all other cases: LOW -> MEDIUM -> HIGH -> URGENT

@@ -69,6 +69,13 @@
       "category": "sustainability",
       "team": "Brighton & Hove Albion",
       "priority": "LOW"
+    },
+    {
+      "title": "Chelsea High-Value Deal",
+      "description": "Deal worth $100,000 needs immediate attention",
+      "category": "financial",
+      "team": "Chelsea",
+      "priority": "LOW"
     }
   ]
 }
