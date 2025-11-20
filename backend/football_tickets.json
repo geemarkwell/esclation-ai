@@ -1,0 +1,25 @@
+{
+  "tickets": [
+    {
+      "title": "Chelsea FC Match Analysis",
+      "description": "Analyze Chelsea's recent performance and tactical approach",
+      "category": "analysis",
+      "team": "Chelsea",
+      "priority": "MEDIUM"
+    },
+    {
+      "title": "Manchester City Squad Review",
+      "description": "Review Manchester City's current squad depth and potential transfers",
+      "category": "review",
+      "team": "Manchester City",
+      "priority": "HIGH"
+    },
+    {
+      "title": "Arsenal Season Planning",
+      "description": "Plan Arsenal's upcoming season strategy and key objectives",
+      "category": "planning",
+      "team": "Arsenal",
+      "priority": "MEDIUM"
+    }
+  ]
+}

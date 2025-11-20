@@ -1,0 +1,47 @@
+{
+  "tickets": [
+    {
+      "title": "Security audit for user authentication",
+      "description": "Conduct comprehensive security audit of the authentication system including password policies, session management, and two-factor authentication.",
+      "category": "Security",
+      "team": "West Ham United",
+      "priority": "HIGH"
+    },
+    {
+      "title": "API rate limiting implementation",
+      "description": "Implement rate limiting for all public API endpoints to prevent abuse and ensure service availability.",
+      "category": "Security",
+      "team": "Newcastle United",
+      "priority": "MEDIUM"
+    }
+  ],
+  "template": {
+    "base_title": "Test case: {test_type} - {module}",
+    "base_description": "Implement comprehensive {test_type} tests for the {module} module.\n\nTest coverage should include:\n- Happy path scenarios\n- Edge cases\n- Error handling\n- Performance validation\n\nModule: {module}\nTest Type: {test_type}",
+    "category": "Testing",
+    "team": "Brighton & Hove Albion",
+    "priority": "LOW",
+    "variations": [
+      {
+        "test_type": "unit tests",
+        "module": "user-service"
+      },
+      {
+        "test_type": "integration tests",
+        "module": "user-service"
+      },
+      {
+        "test_type": "unit tests",
+        "module": "ticket-service"
+      },
+      {
+        "test_type": "integration tests",
+        "module": "ticket-service"
+      },
+      {
+        "test_type": "e2e tests",
+        "module": "authentication-flow"
+      }
+    ]
+  }
+}

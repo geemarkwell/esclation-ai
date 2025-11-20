@@ -1,0 +1,74 @@
+{
+  "tickets": [
+    {
+      "title": "Manchester City Season Review",
+      "description": "Review Manchester City's performance and strategy for the current season",
+      "category": "review",
+      "team": "Manchester City",
+      "priority": "LOW"
+    },
+    {
+      "title": "Arsenal Development Analysis",
+      "description": "Analyze Arsenal's youth development and academy progress",
+      "category": "analysis",
+      "team": "Arsenal",
+      "priority": "LOW"
+    },
+    {
+      "title": "Liverpool Tactical Assessment",
+      "description": "Assess Liverpool's tactical approach and formation effectiveness",
+      "category": "assessment",
+      "team": "Liverpool",
+      "priority": "LOW"
+    },
+    {
+      "title": "Aston Villa Squad Evaluation",
+      "description": "Evaluate Aston Villa's squad depth and player performance",
+      "category": "evaluation",
+      "team": "Aston Villa",
+      "priority": "LOW"
+    },
+    {
+      "title": "Tottenham Hotspur Transfer Planning",
+      "description": "Plan Tottenham's transfer strategy and target identification",
+      "category": "planning",
+      "team": "Tottenham Hotspur",
+      "priority": "LOW"
+    },
+    {
+      "title": "Chelsea Infrastructure Review",
+      "description": "Review Chelsea's training facilities and infrastructure needs",
+      "category": "review",
+      "team": "Chelsea",
+      "priority": "LOW"
+    },
+    {
+      "title": "Newcastle United Scouting Report",
+      "description": "Generate scouting reports for Newcastle United's potential targets",
+      "category": "scouting",
+      "team": "Newcastle United",
+      "priority": "LOW"
+    },
+    {
+      "title": "Manchester United Performance Metrics",
+      "description": "Analyze Manchester United's key performance indicators and statistics",
+      "category": "metrics",
+      "team": "Manchester United",
+      "priority": "LOW"
+    },
+    {
+      "title": "West Ham United Fan Engagement",
+      "description": "Review West Ham's fan engagement strategies and community programs",
+      "category": "engagement",
+      "team": "West Ham United",
+      "priority": "LOW"
+    },
+    {
+      "title": "Brighton & Hove Albion Analytics Review",
+      "description": "Review Brighton's use of analytics in player recruitment and tactics",
+      "category": "analytics",
+      "team": "Brighton & Hove Albion",
+      "priority": "LOW"
+    }
+  ]
+}

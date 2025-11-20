@@ -1,0 +1,39 @@
+{
+  "tickets": [
+    {
+      "title": "Fix login button not responding",
+      "description": "Users report that the login button on the homepage is unresponsive when clicked. This affects user authentication flow.",
+      "category": "Bug",
+      "team": "Manchester City",
+      "priority": "HIGH"
+    },
+    {
+      "title": "Implement dark mode toggle",
+      "description": "Add a dark mode toggle to the user preferences that persists across sessions and provides better accessibility.",
+      "category": "Feature",
+      "team": "Arsenal",
+      "priority": "MEDIUM"
+    },
+    {
+      "title": "Database backup automation",
+      "description": "Set up automated daily backups for the production database to ensure data recovery capabilities.",
+      "category": "Infrastructure",
+      "team": "Liverpool",
+      "priority": "URGENT"
+    },
+    {
+      "title": "Update user profile validation",
+      "description": "Enhance user profile form validation to include email format checking and phone number formatting.",
+      "category": "Enhancement",
+      "team": "Chelsea",
+      "priority": "LOW"
+    },
+    {
+      "title": "Performance optimization for dashboard",
+      "description": "Optimize dashboard loading times by implementing lazy loading and reducing API call overhead.",
+      "category": "Performance",
+      "team": "Tottenham Hotspur",
+      "priority": "MEDIUM"
+    }
+  ]
+}

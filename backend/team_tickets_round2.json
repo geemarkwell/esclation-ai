@@ -1,0 +1,74 @@
+{
+  "tickets": [
+    {
+      "title": "Manchester City Financial Fair Play Analysis",
+      "description": "Analyze Manchester City's compliance with Financial Fair Play regulations and budget allocation",
+      "category": "financial",
+      "team": "Manchester City",
+      "priority": "LOW"
+    },
+    {
+      "title": "Arsenal Stadium Operations Review",
+      "description": "Review Arsenal's Emirates Stadium operations and matchday experience improvements",
+      "category": "operations",
+      "team": "Arsenal",
+      "priority": "LOW"
+    },
+    {
+      "title": "Liverpool Player Fitness Monitoring",
+      "description": "Monitor Liverpool players' fitness levels and injury prevention strategies",
+      "category": "fitness",
+      "team": "Liverpool",
+      "priority": "LOW"
+    },
+    {
+      "title": "Aston Villa Youth Academy Assessment",
+      "description": "Assess Aston Villa's youth academy programs and talent development pipeline",
+      "category": "youth",
+      "team": "Aston Villa",
+      "priority": "LOW"
+    },
+    {
+      "title": "Tottenham Hotspur Marketing Strategy",
+      "description": "Develop Tottenham's global marketing strategy and brand positioning",
+      "category": "marketing",
+      "team": "Tottenham Hotspur",
+      "priority": "LOW"
+    },
+    {
+      "title": "Chelsea Women's Team Integration",
+      "description": "Plan integration strategies for Chelsea's women's team with main club operations",
+      "category": "integration",
+      "team": "Chelsea",
+      "priority": "LOW"
+    },
+    {
+      "title": "Newcastle United Community Outreach",
+      "description": "Expand Newcastle United's community outreach programs in the local area",
+      "category": "community",
+      "team": "Newcastle United",
+      "priority": "LOW"
+    },
+    {
+      "title": "Manchester United Digital Transformation",
+      "description": "Implement digital transformation initiatives for Manchester United's operations",
+      "category": "digital",
+      "team": "Manchester United",
+      "priority": "LOW"
+    },
+    {
+      "title": "West Ham United Venue Management",
+      "description": "Optimize West Ham's London Stadium venue management and event scheduling",
+      "category": "venue",
+      "team": "West Ham United",
+      "priority": "LOW"
+    },
+    {
+      "title": "Brighton & Hove Albion Sustainability Initiative",
+      "description": "Develop Brighton's environmental sustainability and green energy initiatives",
+      "category": "sustainability",
+      "team": "Brighton & Hove Albion",
+      "priority": "LOW"
+    }
+  ]
+}

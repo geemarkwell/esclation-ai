@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./urgency_board.db"
+}
+
+model Ticket {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  team        String   @default("Manchester City")
+  status      String @default("OPEN")
+  priority    String @default("LOW")
+  category    String
+  assigned    Boolean @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  escalationHistory EscalationEvent[]
+  botDecisions     BotDecision[]
+
+  @@map("tickets")
+}
+
+model Team {
+  id                String   @id @default(cuid())
+  name              String   @unique
+  escalationRules   String   @map("escalation_rules") // JSON string for escalation rules
+  isActive          Boolean  @default(true) @map("is_active")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("teams")
+}
+
+model EscalationRule {
+  id              String       @id @default(cuid())
+  name            String       @unique
+  timeThreshold   Int          @map("time_threshold") // minutes
+  targetStatus    String @map("target_status")
+  conditions      String       // JSON string for complex conditions
+  isActive        Boolean      @default(true) @map("is_active")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  @@map("escalation_rules")
+}
+
+model EscalationEvent {
+  id          String       @id @default(cuid())
+  ticketId    String       @map("ticket_id")
+  fromStatus  String @map("from_status")
+  toStatus    String @map("to_status")
+  reason      String
+  triggeredBy String       @map("triggered_by") // "SYSTEM" or "USER"
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("escalation_events")
+}
+
+model BotDecision {
+  id          String    @id @default(cuid())
+  ticketId    String    @map("ticket_id")
+  action      String
+  confidence  Float
+  reasoning   String
+  executed    Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  executedAt  DateTime? @map("executed_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("bot_decisions")
+}
+
+// Enums are defined in Python code (schemas.py) since SQLite doesn't support native enums
+// Valid values:
+// TicketStatus: OPEN, HIGH, CRITICAL, RESOLVED, ESCALATED, CLOSED
+// Priority: LOW, MEDIUM, HIGH, URGENT
+// BotAction: AUTO_RESOLVE, ESCALATE_TO_HUMAN, MONITOR, REQUEST_INFO

@@ -1,0 +1,60 @@
+{
+  "tickets": [
+    {
+      "title": "Fix player statistics display bug",
+      "description": "The player statistics are not displaying correctly on the team dashboard. Goals and assists numbers are showing as zero for all players.",
+      "category": "Bug",
+      "team": "Manchester City",
+      "priority": "HIGH"
+    },
+    {
+      "title": "Implement match result notification system",
+      "description": "Create a notification system that alerts fans when their team's match results are updated. Should support email and push notifications.",
+      "category": "Feature",
+      "team": "Manchester City",
+      "priority": "MEDIUM"
+    },
+    {
+      "title": "Update team roster management interface",
+      "description": "Redesign the team roster management interface to make it easier for coaches to add, remove, and update player information.",
+      "category": "Enhancement",
+      "team": "Manchester City",
+      "priority": "LOW"
+    },
+    {
+      "title": "Security audit for fan registration system",
+      "description": "Conduct comprehensive security audit of the fan registration and authentication system to ensure data protection compliance.",
+      "category": "Security",
+      "team": "Arsenal",
+      "priority": "URGENT"
+    },
+    {
+      "title": "Performance optimization for live score updates",
+      "description": "Optimize the live score update system to reduce latency and improve real-time match data delivery to users.",
+      "category": "Performance",
+      "team": "Liverpool",
+      "priority": "HIGH"
+    },
+    {
+      "title": "Add multi-language support for website",
+      "description": "Implement internationalization support for the website to serve fans in multiple languages including Spanish, French, and German.",
+      "category": "Feature",
+      "team": "Chelsea",
+      "priority": "MEDIUM"
+    },
+    {
+      "title": "Database backup and recovery procedures",
+      "description": "Establish automated database backup procedures and test recovery processes to ensure data integrity and business continuity.",
+      "category": "Infrastructure",
+      "team": "Tottenham Hotspur",
+      "priority": "URGENT"
+    },
+    {
+      "title": "Mobile app crash investigation",
+      "description": "Investigate and fix crashes occurring in the mobile app when users try to view historical match data from previous seasons.",
+      "category": "Bug",
+      "team": "Newcastle United",
+      "priority": "HIGH"
+    }
+  ]
+}

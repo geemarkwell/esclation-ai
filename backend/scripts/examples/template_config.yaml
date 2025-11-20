@@ -1,0 +1,36 @@
+template:
+  base_title: "Setup environment for {environment} - {component}"
+  base_description: |
+    Setup and configure {component} for the {environment} environment.
+
+    Tasks include:
+    - Environment configuration
+    - Service deployment
+    - Monitoring setup
+    - Security configuration
+
+    Environment: {environment}
+    Component: {component}
+    Priority: {priority}
+  category: "DevOps"
+  team: "Manchester United"
+  priority: "MEDIUM"
+  variations:
+    - environment: "production"
+      component: "web-server"
+      priority: "HIGH"
+    - environment: "production"
+      component: "database"
+      priority: "URGENT"
+    - environment: "staging"
+      component: "web-server"
+      priority: "MEDIUM"
+    - environment: "staging"
+      component: "database"
+      priority: "MEDIUM"
+    - environment: "development"
+      component: "web-server"
+      priority: "LOW"
+    - environment: "development"
+      component: "database"
+      priority: "LOW"
